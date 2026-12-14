@@ -1,0 +1,29 @@
+jain/dependency-tree.html
+  s_e73821fd8d0aac::t_8025cc669cefb1 99,15774,16081,16100,16102,16154
+jain/dependency-tree_v1.html
+  s_e73821fd8d0aac::t_0cd6dd3282e509 99,8453,8760,8779,8781,8833
+jain/dependency-tree_v1_5.html
+  s_e73821fd8d0aac::t_948b09d06e5da7 1-12757
+jain/index.html
+  s_e73821fd8d0aac::t_5e36bb0d67f50b 99,15774,16081,16100,16102,16154
+jain/index_v1.html
+  s_e73821fd8d0aac::t_a8b953d658c94e 99,8453,8760,8779,8781,8833
+jain/index_v1_5.html
+  s_e73821fd8d0aac::t_02f7eecbb793fc 1-12757
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "86bbbaac32e646df81e4fc3fb0279f00afa1a0c9",
+  "prompts": {},
+  "sessions": {
+    "s_e73821fd8d0aac": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a272eb-1038-7970-8dc2-0a18c6a70bd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "nikolay-ulyanov <nikolay.ulyanov@deliveryhero.com>"
+    }
+  }
+}
