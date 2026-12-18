@@ -1,0 +1,19 @@
+research/index.html
+  s_3758e3fb111cb4::t_fb0b9069db4a53 100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "678f8a1a074b6ba9eb8f3eceb9d7bab52cc7a6e7",
+  "prompts": {},
+  "sessions": {
+    "s_3758e3fb111cb4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_3758e3fb111cb4",
+        "model": "unknown"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
