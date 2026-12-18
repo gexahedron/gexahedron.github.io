@@ -43,6 +43,14 @@
   details.section > summary::before { content: "▸"; display: inline-block; width: 1em; font-size: 1.2em; color: var(--muted); }
   details.section[open] > summary::before { content: "▾"; }
   details.section > summary { margin: 1.8em 0 .5em; }
+  .gp { display: inline-block; font: .72em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);
+        border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; margin-right: 7px; vertical-align: .15em; white-space: nowrap; }
+  .badge { font-size: .8em; font-style: italic; color: var(--muted); }
+  .view-toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: .1em 0 .4em; }
+  .view-toggle button { font: inherit; font-size: .85em; background: none; color: var(--muted); border: 0; padding: 3px 12px; cursor: pointer; }
+  .view-toggle button + button { border-left: 1px solid var(--rule); }
+  .view-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  [hidden] { display: none !important; }
   footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .85em; padding: 16px 0 32px; }
 </style>
 </head>
@@ -77,27 +85,27 @@
   The following drafts contain results obtained in dialogue and with substantial help from AI models.
 </p>
 <ul>
-  <li><a href="https://hexagonmath.org/2612.03432">Graph Puzzles VI.1-preview: Edge-graceful and antimagic labellings of large trees</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.03568">Graph Puzzles V.3-preview: Proper ℤ<sub>3</sub>×ℤ<sub>3</sub>-colourings of bridgeless cubic graphs</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.02524">Graph Puzzles III.4-preview: Strong even-cycle decompositions of cubic line graphs</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.01302">Graph Puzzles V.2-preview: The complex flow number of the Petersen graph</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.00959">Graph Puzzles V.1-preview: Circular flow numbers of cyclically 5-edge-connected snarks</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.00727">Graph Puzzles IV.3-preview: Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2611.01495">Graph Puzzles II.2-preview: S²-flows on bridgeless graphs</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a> (in progress).</span></li>
-  <li><a href="/graph_theory/defect3_oriented_5cdc.pdf">Graph Puzzles III.3-preview: Oriented five-cycle double covers of snarks with colouring defect three</a>,
+  <li><span class="gp" title="Graph Puzzles VI.1">GP VI.1</span><a href="https://hexagonmath.org/2612.03432">Edge-graceful and antimagic labellings of large trees</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles V.3">GP V.3</span><a href="https://hexagonmath.org/2612.03568">Proper ℤ<sub>3</sub>×ℤ<sub>3</sub>-colourings of bridgeless cubic graphs</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles III.4">GP III.4</span><a href="https://hexagonmath.org/2612.02524">Strong even-cycle decompositions of cubic line graphs</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles V.2">GP V.2</span><a href="https://hexagonmath.org/2612.01302">The complex flow number of the Petersen graph</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles V.1">GP V.1</span><a href="https://hexagonmath.org/2612.00959">Circular flow numbers of cyclically 5-edge-connected snarks</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles IV.2">GP IV.2</span><a href="https://hexagonmath.org/2612.00832">Four perfect matchings for snarks with a two-circuit 2-factor</a>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/two-circuit-four-matchings/README.md">Lean formalization</a>.</span></li>
+  <li><span class="gp" title="Graph Puzzles IV.3">GP IV.3</span><a href="https://hexagonmath.org/2612.00727">Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li><span class="gp" title="Graph Puzzles II.2">GP II.2</span><a href="https://hexagonmath.org/2611.01495">S²-flows on bridgeless graphs</a>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a> (in progress).</span></li>
+  <li><span class="gp" title="Graph Puzzles IV.1">GP IV.1</span><a href="https://hexagonmath.org/2610.00370">Factorisations of hypohamiltonian and permutation snarks</a>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/factorisations/README.md">Lean formalization</a>.</span></li>
+  <li><span class="gp" title="Graph Puzzles III.3">GP III.3</span><a href="/graph_theory/defect3_oriented_5cdc.pdf">Oriented five-cycle double covers of snarks with colouring defect three</a>,
     <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/defect-three-oriented-five/README.md">Lean formalization</a>.</span></li>
-  <li><a href="https://hexagonmath.org/2612.00832">Graph Puzzles IV.2-preview: Four perfect matchings for snarks with a two-circuit 2-factor</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/two-circuit-four-matchings/README.md">Lean formalization</a>.</span></li>
-  <li><a href="https://hexagonmath.org/2610.00370">Graph Puzzles IV.1-preview: Factorisations of hypohamiltonian and permutation snarks</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/factorisations/README.md">Lean formalization</a>.</span></li>
-  <li><a href="/graph_theory/strong_five_cycle_double_covers.pdf">Graph Puzzles III.2-preview: Strong five-cycle double covers</a>,
+  <li><span class="gp" title="Graph Puzzles III.2">GP III.2</span><a href="/graph_theory/strong_five_cycle_double_covers.pdf">Strong five-cycle double covers</a>,
     <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/strong-five-cdc/README.md">Lean formalization</a>.</span></li>
 </ul>
 
@@ -106,71 +114,102 @@
   <li><a href="https://arxiv.org/abs/2608.10028">Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples</a>,
     with Jan Goedgebeur, Jorik Jooken, Edita Máčajová, Davide Mattiolo and Giuseppe Mazzuoccolo,
     <span class="venue">submitted, 2026.</span></li>
-  <li><a href="https://arxiv.org/abs/2607.13225">Graph Puzzles III.1: A Proof of Sabidussi's Compatibility Conjecture</a>,
+  <li><span class="gp" title="Graph Puzzles III.1">GP III.1</span><a href="https://arxiv.org/abs/2607.13225">A Proof of Sabidussi's Compatibility Conjecture</a>,
     <span class="venue">submitted, 2026; Lean formalizations: <a href="https://github.com/gexahedron/sabidussi-lean">sabidussi-lean</a>, <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/main/papers/sabidussi">graph-puzzles-lean</a>.</span></li>
-  <li><a href="https://arxiv.org/abs/2603.23328">Graph Puzzles II.1: Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
+  <li><span class="gp" title="Graph Puzzles II.1">GP II.1</span><a href="https://arxiv.org/abs/2603.23328">Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
     <span class="venue">preprint, 2026.</span></li>
   <li><a href="https://arxiv.org/abs/2511.02892">Open problems of the 33rd Workshop on Cycles and Colourings</a>,
     entry: <em>Almost-ℤ<sub>2</sub><sup>2</sup> and almost-ℤ<sub>4</sub> connectivities for snarks</em>,
     <span class="venue">2025.</span></li>
-  <li><a href="https://arxiv.org/abs/2501.05348">Graph Puzzles I.1: Oriented Berge-Fulkerson Conjecture</a>,
+  <li><span class="gp" title="Graph Puzzles I.1">GP I.1</span><a href="https://arxiv.org/abs/2501.05348">Oriented Berge-Fulkerson Conjecture</a>,
     <span class="venue">preprint, 2025.</span></li>
 </ul>
 
-<details class="section">
-<summary><h2>Graph Puzzles (click to expand)</h2></summary>
+<details class="section" id="graph-puzzles">
+<summary><h2>Graph Puzzles</h2></summary>
 
-<h3 id="graph-puzzles-i">Graph Puzzles I</h3>
+<div class="view-toggle" role="group" aria-label="Order of Graph Puzzles papers" hidden>
+  <button type="button" data-view="series" aria-pressed="true">By series</button>
+  <button type="button" data-view="date" aria-pressed="false">By date</button>
+</div>
+
+<div id="gp-series">
+<h3 id="graph-puzzles-i">Series I</h3>
 <ul>
-  <li><a href="https://arxiv.org/abs/2501.05348">Graph Puzzles I.1: Oriented Berge-Fulkerson Conjecture</a>,
-    <span class="venue">preprint, 2025.</span></li>
+  <li data-date="2025-01-09"><span class="gp">I.1</span><a href="https://arxiv.org/abs/2501.05348">Oriented Berge-Fulkerson Conjecture</a>,
+    <span class="venue">arXiv, 2025.</span></li>
 </ul>
 
-<h3 id="graph-puzzles-ii">Graph Puzzles II</h3>
+<h3 id="graph-puzzles-ii">Series II</h3>
 <ul>
-  <li><a href="https://arxiv.org/abs/2603.23328">Graph Puzzles II.1: Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
-    <span class="venue">preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2611.01495">Graph Puzzles II.2-preview: S²-flows on bridgeless graphs</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a> (in progress).</span></li>
+  <li data-date="2026-03-24"><span class="gp">II.1</span><a href="https://arxiv.org/abs/2603.23328">Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
+    <span class="venue">arXiv, 2026.</span></li>
+  <li data-date="2026-11-30T17"><span class="gp">II.2</span><a href="https://hexagonmath.org/2611.01495">S²-flows on bridgeless graphs</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a> (in progress).</span></li>
 </ul>
 
-<h3 id="graph-puzzles-iii">Graph Puzzles III</h3>
+<h3 id="graph-puzzles-iii">Series III</h3>
 <ul>
-  <li><a href="https://arxiv.org/abs/2607.13225">Graph Puzzles III.1: A Proof of Sabidussi's Compatibility Conjecture</a>,
-    <span class="venue">submitted, 2026; Lean formalizations: <a href="https://github.com/gexahedron/sabidussi-lean">sabidussi-lean</a>, <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/main/papers/sabidussi">graph-puzzles-lean</a>.</span></li>
-  <li><a href="/graph_theory/strong_five_cycle_double_covers.pdf">Graph Puzzles III.2-preview: Strong five-cycle double covers</a>,
+  <li data-date="2026-07-15"><span class="gp">III.1</span><a href="https://arxiv.org/abs/2607.13225">A Proof of Sabidussi's Compatibility Conjecture</a>,
+    <span class="venue">arXiv, submitted, 2026; Lean formalizations: <a href="https://github.com/gexahedron/sabidussi-lean">sabidussi-lean</a>, <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/main/papers/sabidussi">graph-puzzles-lean</a>.</span></li>
+  <li data-date="2026-10-06"><span class="gp">III.2</span><a href="/graph_theory/strong_five_cycle_double_covers.pdf">Strong five-cycle double covers</a> <span class="badge">preview</span>,
     <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/strong-five-cdc/README.md">Lean formalization</a>.</span></li>
-  <li><a href="/graph_theory/defect3_oriented_5cdc.pdf">Graph Puzzles III.3-preview: Oriented five-cycle double covers of snarks with colouring defect three</a>,
+  <li data-date="2026-10-09"><span class="gp">III.3</span><a href="/graph_theory/defect3_oriented_5cdc.pdf">Oriented five-cycle double covers of snarks with colouring defect three</a> <span class="badge">preview</span>,
     <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/defect-three-oriented-five/README.md">Lean formalization</a>.</span></li>
-  <li><a href="https://hexagonmath.org/2612.02524">Graph Puzzles III.4-preview: Strong even-cycle decompositions of cubic line graphs</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
+  <li data-date="2026-12-15T22"><span class="gp">III.4</span><a href="https://hexagonmath.org/2612.02524">Strong even-cycle decompositions of cubic line graphs</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
 </ul>
 
-<h3 id="graph-puzzles-iv">Graph Puzzles IV</h3>
+<h3 id="graph-puzzles-iv">Series IV</h3>
 <ul>
-  <li><a href="https://hexagonmath.org/2610.00370">Graph Puzzles IV.1-preview: Factorisations of hypohamiltonian and permutation snarks</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/factorisations/README.md">Lean formalization</a>.</span></li>
-  <li><a href="https://hexagonmath.org/2612.00832">Graph Puzzles IV.2-preview: Four perfect matchings for snarks with a two-circuit 2-factor</a>,
-    <span class="venue">Hexagon preprint, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/two-circuit-four-matchings/README.md">Lean formalization</a>.</span></li>
-  <li><a href="https://hexagonmath.org/2612.00727">Graph Puzzles IV.3-preview: Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
+  <li data-date="2026-10-20T05"><span class="gp">IV.1</span><a href="https://hexagonmath.org/2610.00370">Factorisations of hypohamiltonian and permutation snarks</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/factorisations/README.md">Lean formalization</a>.</span></li>
+  <li data-date="2026-12-08T19"><span class="gp">IV.2</span><a href="https://hexagonmath.org/2612.00832">Four perfect matchings for snarks with a two-circuit 2-factor</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/two-circuit-four-matchings/README.md">Lean formalization</a>.</span></li>
+  <li data-date="2026-12-08T00"><span class="gp">IV.3</span><a href="https://hexagonmath.org/2612.00727">Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
 </ul>
 
-<h3 id="graph-puzzles-v">Graph Puzzles V</h3>
+<h3 id="graph-puzzles-v">Series V</h3>
 <ul>
-  <li><a href="https://hexagonmath.org/2612.00959">Graph Puzzles V.1-preview: Circular flow numbers of cyclically 5-edge-connected snarks</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.01302">Graph Puzzles V.2-preview: The complex flow number of the Petersen graph</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
-  <li><a href="https://hexagonmath.org/2612.03568">Graph Puzzles V.3-preview: Proper ℤ<sub>3</sub>×ℤ<sub>3</sub>-colourings of bridgeless cubic graphs</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
+  <li data-date="2026-12-09T20"><span class="gp">V.1</span><a href="https://hexagonmath.org/2612.00959">Circular flow numbers of cyclically 5-edge-connected snarks</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li data-date="2026-12-12T00"><span class="gp">V.2</span><a href="https://hexagonmath.org/2612.01302">The complex flow number of the Petersen graph</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
+  <li data-date="2026-12-17T21"><span class="gp">V.3</span><a href="https://hexagonmath.org/2612.03568">Proper ℤ<sub>3</sub>×ℤ<sub>3</sub>-colourings of bridgeless cubic graphs</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
 </ul>
 
-<h3 id="graph-puzzles-vi">Graph Puzzles VI</h3>
+<h3 id="graph-puzzles-vi">Series VI</h3>
 <ul>
-  <li><a href="https://hexagonmath.org/2612.03432">Graph Puzzles VI.1-preview: Edge-graceful and antimagic labellings of large trees</a>,
-    <span class="venue">Hexagon preprint, 2026.</span></li>
+  <li data-date="2026-12-17T23"><span class="gp">VI.1</span><a href="https://hexagonmath.org/2612.03432">Edge-graceful and antimagic labellings of large trees</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026.</span></li>
 </ul>
+</div>
+
+<ul id="gp-date" hidden></ul>
+
+<script>
+(function () {
+  var series = document.getElementById('gp-series'),
+      byDate = document.getElementById('gp-date'),
+      toggle = document.querySelector('.view-toggle'),
+      buttons = toggle.querySelectorAll('button');
+  [].slice.call(series.querySelectorAll('li[data-date]'))
+    .sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); })
+    .forEach(function (li) { byDate.appendChild(li.cloneNode(true)); });
+  function show(view) {
+    series.hidden = view !== 'series';
+    byDate.hidden = view !== 'date';
+    [].forEach.call(buttons, function (b) { b.setAttribute('aria-pressed', b.dataset.view === view); });
+    try { localStorage.setItem('gpView', view); } catch (e) {}
+  }
+  [].forEach.call(buttons, function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+  var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
+  show(saved === 'date' ? 'date' : 'series');
+  toggle.hidden = false;
+})();
+</script>
 </details>
 
 <h2>House of Graphs entries</h2>
