@@ -37,14 +37,9 @@
   ul.hog li { display: flex; align-items: center; gap: 14px; }
   ul.hog .thumb { flex: none; line-height: 0; }
   ul.hog img { border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
-  details.section > summary { cursor: pointer; list-style: none; }
-  details.section > summary::-webkit-details-marker { display: none; }
-  details.section > summary h2 { display: inline; }
-  details.section > summary::before { content: "▸"; display: inline-block; width: 1em; font-size: 1.2em; color: var(--muted); }
-  details.section[open] > summary::before { content: "▾"; }
-  details.section > summary { margin: 1.8em 0 .5em; }
   .gp { display: inline-block; font: .72em/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);
         border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; margin-right: 7px; vertical-align: .15em; white-space: nowrap; }
+  .note { color: var(--muted); font-size: .95em; }
   .badge { font-size: .8em; font-style: italic; color: var(--muted); }
   .view-toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: .1em 0 .4em; }
   .view-toggle button { font: inherit; font-size: .85em; background: none; color: var(--muted); border: 0; padding: 3px 12px; cursor: pointer; }
@@ -80,57 +75,14 @@
   <a href="https://github.com/gexahedron/graph-puzzles-lean">graph-puzzles-lean</a>.
 </p>
 
-<h2>Preprints Previews (AI-slop drafts)</h2>
-<p>
-  The following drafts contain results obtained in dialogue and with substantial help from AI models.
+<h2 id="graph-puzzles">Graph Puzzles</h2>
+<p class="note">
+  Papers marked <span class="badge">preview</span> are AI-slop drafts: their results were obtained in dialogue and with substantial help from AI models.
 </p>
-<ul>
-  <li><span class="gp" title="Graph Puzzles VI.1">GP VI.1</span><a href="https://hexagonmath.org/2612.03432">Edge-graceful and antimagic labellings of large trees</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles V.3">GP V.3</span><a href="https://hexagonmath.org/2612.03568">Proper ℤ<sub>3</sub>×ℤ<sub>3</sub>-colourings of bridgeless cubic graphs</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles III.4">GP III.4</span><a href="https://hexagonmath.org/2612.02524">Strong even-cycle decompositions of cubic line graphs</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles V.2">GP V.2</span><a href="https://hexagonmath.org/2612.01302">The complex flow number of the Petersen graph</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles V.1">GP V.1</span><a href="https://hexagonmath.org/2612.00959">Circular flow numbers of cyclically 5-edge-connected snarks</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles IV.2">GP IV.2</span><a href="https://hexagonmath.org/2612.00832">Four perfect matchings for snarks with a two-circuit 2-factor</a>,
-    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/two-circuit-four-matchings/README.md">Lean formalization</a>.</span></li>
-  <li><span class="gp" title="Graph Puzzles IV.3">GP IV.3</span><a href="https://hexagonmath.org/2612.00727">Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a>,
-    <span class="venue">Hexagon, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles II.2">GP II.2</span><a href="https://hexagonmath.org/2611.01495">S²-flows on bridgeless graphs</a>,
-    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a> (in progress).</span></li>
-  <li><span class="gp" title="Graph Puzzles IV.1">GP IV.1</span><a href="https://hexagonmath.org/2610.00370">Factorisations of hypohamiltonian and permutation snarks</a>,
-    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/factorisations/README.md">Lean formalization</a>.</span></li>
-  <li><span class="gp" title="Graph Puzzles III.3">GP III.3</span><a href="/graph_theory/defect3_oriented_5cdc.pdf">Oriented five-cycle double covers of snarks with colouring defect three</a>,
-    <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/defect-three-oriented-five/README.md">Lean formalization</a>.</span></li>
-  <li><span class="gp" title="Graph Puzzles III.2">GP III.2</span><a href="/graph_theory/strong_five_cycle_double_covers.pdf">Strong five-cycle double covers</a>,
-    <span class="venue">Zenodo working paper, 2026; <a href="https://github.com/gexahedron/graph-puzzles-lean/blob/main/papers/strong-five-cdc/README.md">Lean formalization</a>.</span></li>
-</ul>
-
-<h2>Preprints</h2>
-<ul>
-  <li><a href="https://arxiv.org/abs/2608.10028">Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples</a>,
-    with Jan Goedgebeur, Jorik Jooken, Edita Máčajová, Davide Mattiolo and Giuseppe Mazzuoccolo,
-    <span class="venue">submitted, 2026.</span></li>
-  <li><span class="gp" title="Graph Puzzles III.1">GP III.1</span><a href="https://arxiv.org/abs/2607.13225">A Proof of Sabidussi's Compatibility Conjecture</a>,
-    <span class="venue">submitted, 2026; Lean formalizations: <a href="https://github.com/gexahedron/sabidussi-lean">sabidussi-lean</a>, <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/main/papers/sabidussi">graph-puzzles-lean</a>.</span></li>
-  <li><span class="gp" title="Graph Puzzles II.1">GP II.1</span><a href="https://arxiv.org/abs/2603.23328">Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
-    <span class="venue">preprint, 2026.</span></li>
-  <li><a href="https://arxiv.org/abs/2511.02892">Open problems of the 33rd Workshop on Cycles and Colourings</a>,
-    entry: <em>Almost-ℤ<sub>2</sub><sup>2</sup> and almost-ℤ<sub>4</sub> connectivities for snarks</em>,
-    <span class="venue">2025.</span></li>
-  <li><span class="gp" title="Graph Puzzles I.1">GP I.1</span><a href="https://arxiv.org/abs/2501.05348">Oriented Berge-Fulkerson Conjecture</a>,
-    <span class="venue">preprint, 2025.</span></li>
-</ul>
-
-<details class="section" id="graph-puzzles">
-<summary><h2>Graph Puzzles</h2></summary>
 
 <div class="view-toggle" role="group" aria-label="Order of Graph Puzzles papers" hidden>
-  <button type="button" data-view="series" aria-pressed="true">By series</button>
-  <button type="button" data-view="date" aria-pressed="false">By date</button>
+  <button type="button" data-view="date" aria-pressed="true">By date</button>
+  <button type="button" data-view="series" aria-pressed="false">By series</button>
 </div>
 
 <div id="gp-series">
@@ -206,11 +158,21 @@
   }
   [].forEach.call(buttons, function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
   var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
-  show(saved === 'date' ? 'date' : 'series');
+  show(saved === 'series' ? 'series' : 'date');
   toggle.hidden = false;
 })();
 </script>
-</details>
+
+<h2>Other preprints</h2>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.10028">Disproving the Petersen Coloring Conjecture: Theoretical Analysis and an Infinite Family of Counterexamples</a>,
+    with Jan Goedgebeur, Jorik Jooken, Edita Máčajová, Davide Mattiolo and Giuseppe Mazzuoccolo,
+    <span class="venue">submitted, 2026.</span></li>
+  <li><a href="https://arxiv.org/abs/2511.02892">Open problems of the 33rd Workshop on Cycles and Colourings</a>,
+    entry: <em>Almost-ℤ<sub>2</sub><sup>2</sup> and almost-ℤ<sub>4</sub> connectivities for snarks</em>,
+    <span class="venue">2025.</span></li>
+</ul>
+
 
 <h2>House of Graphs entries</h2>
 <ul class="hog">
