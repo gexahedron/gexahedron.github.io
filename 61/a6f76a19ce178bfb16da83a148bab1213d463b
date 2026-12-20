@@ -1,0 +1,19 @@
+research/index.html
+  s_5f2df426fb3839::t_d17b55ee19bbc7 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "61a6f76a19ce178bfb16da83a148bab1213d463b",
+  "prompts": {},
+  "sessions": {
+    "s_5f2df426fb3839": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2920c-865e-7bb1-89e3-205df1dd3f1c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
