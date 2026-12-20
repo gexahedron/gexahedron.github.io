@@ -1,0 +1,19 @@
+research/index.html
+  s_b8cde7dac44595::t_172110fb105e1e 123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bcccad646d67dad2e79b198e39b9ecec4e1821dd",
+  "prompts": {},
+  "sessions": {
+    "s_b8cde7dac44595": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b8cde7dac44595",
+        "model": "unknown"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
