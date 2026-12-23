@@ -1,0 +1,19 @@
+research/index.html
+  s_0fde374599574c::t_8e9c7af9cd7af9 117-118,155-156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fbb2d1cfd59490c6be39721a5078ff1a1415fcfc",
+  "prompts": {},
+  "sessions": {
+    "s_0fde374599574c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0f840a40-fc87-4762-96ce-f116aad6a6a8",
+        "model": "unknown"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
