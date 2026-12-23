@@ -45,6 +45,13 @@
   .view-toggle button { font: inherit; font-size: .85em; background: none; color: var(--muted); border: 0; padding: 3px 12px; cursor: pointer; }
   .view-toggle button + button { border-left: 1px solid var(--rule); }
   .view-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .gp-table { overflow-x: auto; width: min(1180px, 100vw - 48px); margin: .4em 0 0 50%; transform: translateX(-50%); }
+  .gp-table table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 900px; font-size: .82em; line-height: 1.4; }
+  .gp-table th { font-weight: normal; font-size: 1.1em; text-align: left; border-bottom: 1px solid var(--fg); padding: 4px 10px; }
+  .gp-table td { vertical-align: top; border: 1px solid var(--rule); padding: 8px 10px; overflow-wrap: break-word; }
+  .gp-table .gp { display: table; font-size: .85em; margin: 0 0 4px; }
+  .gp-table .badge, .gp-table .venue { display: block; font-size: .9em; }
+  @media (max-width: 852px) { .gp-table { width: auto; margin-left: 0; transform: none; } }
   [hidden] { display: none !important; }
   footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .85em; padding: 16px 0 32px; }
 </style>
@@ -83,6 +90,7 @@
 <div class="view-toggle" role="group" aria-label="Order of Graph Puzzles papers" hidden>
   <button type="button" data-view="date" aria-pressed="true">By date</button>
   <button type="button" data-view="series" aria-pressed="false">By series</button>
+  <button type="button" data-view="table" aria-pressed="false">Table</button>
 </div>
 
 <div id="gp-series">
@@ -159,24 +167,48 @@
 
 <ul id="gp-date" hidden></ul>
 
+<div id="gp-table" class="gp-table" role="region" aria-label="Graph Puzzles papers as a table, one column per series" tabindex="0" hidden></div>
+
 <script>
 (function () {
   var series = document.getElementById('gp-series'),
       byDate = document.getElementById('gp-date'),
+      tableView = document.getElementById('gp-table'),
       toggle = document.querySelector('.view-toggle'),
       buttons = toggle.querySelectorAll('button');
   [].slice.call(series.querySelectorAll('li[data-date]'))
     .sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); })
     .forEach(function (li) { byDate.appendChild(li.cloneNode(true)); });
+  // Table: one column per series, row n holds paper n of each series.
+  var table = document.createElement('table'),
+      head = table.createTHead().insertRow(),
+      body = table.createTBody(),
+      lists = [].map.call(series.querySelectorAll('h3'), function (h) {
+        var th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = h.textContent;
+        head.appendChild(th);
+        return h.nextElementSibling.children;
+      }),
+      rows = Math.max.apply(null, lists.map(function (l) { return l.length; }));
+  for (var n = 0; n < rows; n++) {
+    var row = body.insertRow();
+    lists.forEach(function (l) {
+      var cell = row.insertCell();
+      if (l[n]) [].forEach.call(l[n].children, function (el) { cell.appendChild(el.cloneNode(true)); });
+    });
+  }
+  tableView.appendChild(table);
   function show(view) {
     series.hidden = view !== 'series';
     byDate.hidden = view !== 'date';
+    tableView.hidden = view !== 'table';
     [].forEach.call(buttons, function (b) { b.setAttribute('aria-pressed', b.dataset.view === view); });
     try { localStorage.setItem('gpView', view); } catch (e) {}
   }
   [].forEach.call(buttons, function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
   var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
-  show(saved === 'series' ? 'series' : 'date');
+  show(saved === 'series' || saved === 'table' ? saved : 'date');
   toggle.hidden = false;
 })();
 </script>
