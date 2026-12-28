@@ -52,6 +52,7 @@
   .gp-table .gp { display: table; font-size: .85em; margin: 0 0 4px; }
   .gp-table .badge, .gp-table .venue { display: block; font-size: .9em; }
   @media (max-width: 852px) { .gp-table { width: auto; margin-left: 0; transform: none; } }
+  #gp-series, #gp-date, #gp-table { scroll-margin-top: 4rem; }
   [hidden] { display: none !important; }
   footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .85em; padding: 16px 0 32px; }
 </style>
@@ -144,6 +145,8 @@
     <span class="venue">Hexagon, 2026.</span></li>
   <li data-date="2026-12-27T07:38:34"><span class="gp">IV.7</span><a href="https://hexagonmath.org/2612.09123">Removable circuits in cycle permutation graphs and minimal contra pairs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/8feaca79bf7176d5778aafd2bef260143c1bd5c4/Palomar/GP47" aria-label="Lean formalization of Graph Puzzles IV.7">Lean formalization</a>.</span></li>
+  <li id="gp-iv-8" data-date="2026-12-28T17:23:42"><span class="gp">IV.8</span><a href="https://hexagonmath.org/2612.10532">Pfaffian orientations of cycle permutation graphs</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/e549a7b37fe35eb3469b1a8157c31a853a30a23d/GraphPuzzles/PfaffianPermutation" aria-label="Lean formalization of Graph Puzzles IV.8">Lean formalization</a> · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/e549a7b37fe35eb3469b1a8157c31a853a30a23d/papers/gp48" aria-label="Verification programs for Graph Puzzles IV.8">Verification programs</a>.</span></li>
 </ul>
 
 <h3 id="graph-puzzles-v">Series V</h3>
@@ -160,6 +163,8 @@
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/faithful-unit-distance-lean" aria-label="Lean formalization of Graph Puzzles V.5">Lean formalization</a>.</span></li>
   <li data-date="2026-12-28T00:58:35"><span class="gp">V.6</span><a href="https://hexagonmath.org/2612.09768">Nowhere-zero 5-flows on cubic graphs of weak oddness at most 4</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/17ffe63e876c513b1ba1597749b95958ace5b008/Palomar/GP56" aria-label="Lean formalization of Graph Puzzles V.6">Lean formalization</a>.</span></li>
+  <li id="gp-v-7" data-date="2026-12-28T19:53:10"><span class="gp">V.7</span><a href="https://hexagonmath.org/2612.10593">Signed cubic graphs with flow number 6 and circular flow number close to 4</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/d3c2b8b9ebcf7068d8a58c7542d7a1efde4ef233/GraphPuzzles/SignedFlowSix" aria-label="Lean formalization of Graph Puzzles V.7">Lean formalization</a>.</span></li>
 </ul>
 
 <h3 id="graph-puzzles-vi">Series VI</h3>
@@ -190,7 +195,11 @@
       buttons = toggle.querySelectorAll('button');
   [].slice.call(series.querySelectorAll('li[data-date]'))
     .sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); })
-    .forEach(function (li) { byDate.appendChild(li.cloneNode(true)); });
+    .forEach(function (li) {
+      var copy = li.cloneNode(true);
+      copy.removeAttribute('id');
+      byDate.appendChild(copy);
+    });
   // Table: one column per series, row n holds paper n of each series.
   var table = document.createElement('table'),
       head = table.createTHead().insertRow(),
@@ -218,10 +227,25 @@
     [].forEach.call(buttons, function (b) { b.setAttribute('aria-pressed', b.dataset.view === view); });
     try { localStorage.setItem('gpView', view); } catch (e) {}
   }
-  [].forEach.call(buttons, function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
-  var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
-  show(saved === 'series' || saved === 'table' ? saved : 'date');
+  [].forEach.call(buttons, function (b) {
+    b.addEventListener('click', function () {
+      show(b.dataset.view);
+      history.replaceState(null, '', '#gp-' + b.dataset.view);
+    });
+  });
+  function restoreView() {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target === byDate || target === tableView || series.contains(target)) {
+      show(target === byDate ? 'date' : target === tableView ? 'table' : 'series');
+      target.scrollIntoView();
+      return;
+    }
+    var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
+    show(saved === 'series' || saved === 'table' ? saved : 'date');
+  }
   toggle.hidden = false;
+  window.addEventListener('hashchange', restoreView);
+  restoreView();
 })();
 </script>
 
@@ -324,7 +348,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Last updated November 2026.</div>
+  <div class="wrap">Last updated December 2026.</div>
 </footer>
 
 </body>
