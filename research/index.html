@@ -49,6 +49,7 @@
   .gp-table table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 900px; font-size: .82em; line-height: 1.4; }
   .gp-table th { font-weight: normal; font-size: 1.1em; text-align: left; border-bottom: 1px solid var(--fg); padding: 4px 10px; }
   .gp-table td { vertical-align: top; border: 1px solid var(--rule); padding: 8px 10px; overflow-wrap: break-word; }
+  .gp-table td > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
   .gp-table .gp { display: table; font-size: .85em; margin: 0 0 4px; }
   .gp-table .badge, .gp-table .venue { display: block; font-size: .9em; }
   @media (max-width: 852px) { .gp-table { width: auto; margin-left: 0; transform: none; } }
@@ -107,8 +108,10 @@
 <ul>
   <li data-date="2026-03-24"><span class="gp">II.1</span><a href="https://arxiv.org/abs/2603.23328">Counterexamples to Jain's Second Unit Vector Flows Conjecture</a>,
     <span class="venue">arXiv, 2026.</span></li>
-  <li data-date="2026-11-30T17"><span class="gp">II.2</span><a href="https://hexagonmath.org/2611.01495">S²-flows on bridgeless graphs</a> <span class="badge">preview</span>,
-    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization</a>.</span></li>
+  <li id="gp-ii-2" data-date="2026-11-30T17"><span class="gp">II.2</span><a href="https://hexagonmath.org/2611.01495">S²-flows on bridgeless graphs</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026; <a href="https://github.com/gexahedron/unit-vector-flows-lean">Lean formalization of the unfurled proof</a>.</span></li>
+  <li id="gp-ii-2-unfurled" data-date="2026-12-29T06:23:04"><span class="gp">II.2</span><a href="https://hexagonmath.org/2612.10964">S²-flows on bridgeless graphs (unfurled edition)</a> <span class="badge">preview</span>,
+    <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/unit-vector-flows-lean/tree/8d6ad53cf0b07b6a8b9f9c5be3e8a64e2575279e" aria-label="Lean formalization of Graph Puzzles II.2 (unfurled edition)">Lean formalization</a>.</span></li>
   <li data-date="2026-12-19T10:43:07"><span class="gp">II.3</span><a href="https://hexagonmath.org/2612.04260">S⁵-flows on bridgeless graphs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/3a17497414e2aa18176ef56f2232b29169047b1d/Palomar/GP23" aria-label="Lean formalization of Graph Puzzles II.3">Lean formalization</a>.</span></li>
   <li data-date="2026-12-19T10:38:10"><span class="gp">II.4</span><a href="https://hexagonmath.org/2612.04262">Jain's Second Unit Vector Flows Conjecture Is Infinitely False</a> <span class="badge">preview</span>,
@@ -217,14 +220,23 @@
         th.scope = 'col';
         th.textContent = h.textContent;
         head.appendChild(th);
-        return h.nextElementSibling.children;
+        var papers = [];
+        [].forEach.call(h.nextElementSibling.children, function (li) {
+          var index = Number(li.querySelector('.gp').textContent.split('.')[1]) - 1;
+          if (!papers[index]) papers[index] = [];
+          papers[index].push(li);
+        });
+        return papers;
       }),
       rows = Math.max.apply(null, lists.map(function (l) { return l.length; }));
   for (var n = 0; n < rows; n++) {
     var row = body.insertRow();
     lists.forEach(function (l) {
       var cell = row.insertCell();
-      if (l[n]) [].forEach.call(l[n].children, function (el) { cell.appendChild(el.cloneNode(true)); });
+      (l[n] || []).forEach(function (li) {
+        var paper = l[n].length === 1 ? cell : cell.appendChild(document.createElement('div'));
+        [].forEach.call(li.children, function (el) { paper.appendChild(el.cloneNode(true)); });
+      });
     });
   }
   tableView.appendChild(table);
