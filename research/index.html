@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <style>
-  :root { --fg: #212121; --muted: #5f6368; --link: #1a5fb4; --bg: #fff; --rule: #ccc; }
+  :root { --fg: #212121; --muted: #5f6368; --link: #1a5fb4; --bg: #fff; --rule: #ccc; --lane: #fdf0c8; --lane-edge: #c98a00; }
   @media (prefers-color-scheme: dark) {
-    :root { --fg: #e8e8e8; --muted: #a0a0a0; --link: #8ab4f8; --bg: #1b1b1b; --rule: #555; }
+    :root { --fg: #e8e8e8; --muted: #a0a0a0; --link: #8ab4f8; --bg: #1b1b1b; --rule: #555; --lane: #40351a; --lane-edge: #e0a92e; }
   }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 17px/1.6 Georgia, "Times New Roman", serif; }
@@ -45,6 +45,12 @@
   .view-toggle button { font: inherit; font-size: .85em; background: none; color: var(--muted); border: 0; padding: 3px 12px; cursor: pointer; }
   .view-toggle button + button { border-left: 1px solid var(--rule); }
   .view-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .gp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  .lane-toggle { font-size: .85em; color: var(--muted); cursor: pointer; }
+  .lane-toggle input { margin: 0 6px 0 0; vertical-align: -.1em; accent-color: var(--lane-edge); }
+  .show-lane li[data-lane] { background: var(--lane); box-shadow: 0 0 0 4px var(--lane), -4px 0 0 4px var(--lane-edge); border-radius: 1px; }
+  .show-lane li[data-lane]::marker { color: transparent; }
+  .show-lane td[data-lane], .show-lane td > [data-lane] { background: var(--lane); box-shadow: inset 4px 0 0 var(--lane-edge); }
   .gp-table { overflow-x: auto; width: min(1180px, 100vw - 48px); margin: .4em 0 0 50%; transform: translateX(-50%); }
   .gp-table table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 900px; font-size: .82em; line-height: 1.4; }
   .gp-table th { font-weight: normal; font-size: 1.1em; text-align: left; border-bottom: 1px solid var(--fg); padding: 4px 10px; }
@@ -89,18 +95,23 @@
   Papers marked <span class="badge">preview</span> are AI-slop drafts: their results were obtained in dialogue and with substantial help from AI models.
 </p>
 
-<div class="view-toggle" role="group" aria-label="Order of Graph Puzzles papers" hidden>
+<div class="gp-controls" hidden>
+<div class="view-toggle" role="group" aria-label="Order of Graph Puzzles papers">
   <button type="button" data-view="date" aria-pressed="true">By date</button>
   <button type="button" data-view="series" aria-pressed="false">By series</button>
   <button type="button" data-view="table" aria-pressed="false">Table</button>
 </div>
+<label class="lane-toggle" title="Highlight papers on permutation snarks and cycle permutation graphs"><input type="checkbox" id="gp-lane">Permutation lane</label>
+</div>
+
+<div id="gp-papers">
 
 <div id="gp-series">
 <h3 id="graph-puzzles-i">Series I</h3>
 <ul>
   <li data-date="2025-01-09"><span class="gp">I.1</span><a href="https://arxiv.org/abs/2501.05348">Oriented Berge-Fulkerson Conjecture</a>,
     <span class="venue">arXiv, 2025.</span></li>
-  <li data-date="2026-12-28T05:24:03"><span class="gp">I.2</span><a href="https://hexagonmath.org/2612.10000">Berge–Fulkerson covers of cycle permutation graphs</a> <span class="badge">preview</span>,
+  <li data-lane="permutation" data-date="2026-12-28T05:24:03"><span class="gp">I.2</span><a href="https://hexagonmath.org/2612.10000">Berge–Fulkerson covers of cycle permutation graphs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/a5d2a55201c93bc223e0c1e9aefe9db79cf2c61c/Palomar/GP12" aria-label="Lean formalization of Graph Puzzles I.2">Lean formalization</a>.</span></li>
 </ul>
 
@@ -134,23 +145,23 @@
 
 <h3 id="graph-puzzles-iv">Series IV</h3>
 <ul>
-  <li data-date="2026-10-20T05"><span class="gp">IV.1</span><a href="https://hexagonmath.org/2610.00370">Factorisations of hypohamiltonian and permutation snarks</a> <span class="badge">preview</span>,
+  <li data-lane="permutation" data-date="2026-10-20T05"><span class="gp">IV.1</span><a href="https://hexagonmath.org/2610.00370">Factorisations of hypohamiltonian and permutation snarks</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/3a17497414e2aa18176ef56f2232b29169047b1d/Palomar/GP41" aria-label="Lean formalization of Graph Puzzles IV.1">Lean formalization</a>.</span></li>
   <li data-date="2026-12-08T19"><span class="gp">IV.2</span><a href="https://hexagonmath.org/2612.00832">Four perfect matchings for snarks with a 2-circuit 2-factor</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/3a17497414e2aa18176ef56f2232b29169047b1d/Palomar/GP42" aria-label="Lean formalization of Graph Puzzles IV.2">Lean formalization</a>.</span></li>
   <li data-date="2026-12-08T00"><span class="gp">IV.3</span><a href="https://hexagonmath.org/2612.00727">Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/3a17497414e2aa18176ef56f2232b29169047b1d/Palomar/GP43" aria-label="Lean formalization of Graph Puzzles IV.3">Lean formalization</a>.</span></li>
-  <li data-date="2026-12-19T10:38:16"><span class="gp">IV.4</span><a href="https://hexagonmath.org/2612.04264">Hypohamiltonian permutation snarks of colouring defects 4 and 5</a> <span class="badge">preview</span>,
+  <li data-lane="permutation" data-date="2026-12-19T10:38:16"><span class="gp">IV.4</span><a href="https://hexagonmath.org/2612.04264">Hypohamiltonian permutation snarks of colouring defects 4 and 5</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026.</span></li>
   <li data-date="2026-12-25T22:10:48"><span class="gp">IV.5</span><a href="https://hexagonmath.org/2612.07963">The Petersen graph is the only 2-connected primitive snark</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/main/GraphPuzzles/PrimitiveSnark" aria-label="Lean formalization of Graph Puzzles IV.5">Lean formalization</a>.</span></li>
   <li data-date="2026-12-26T08:03:57"><span class="gp">IV.6</span><a href="https://hexagonmath.org/2612.08252">Unbounded regular colouring defect at colouring defect six</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026.</span></li>
-  <li data-date="2026-12-27T07:38:34"><span class="gp">IV.7</span><a href="https://hexagonmath.org/2612.09123">Removable circuits in cycle permutation graphs and minimal contra pairs</a> <span class="badge">preview</span>,
+  <li data-lane="permutation" data-date="2026-12-27T07:38:34"><span class="gp">IV.7</span><a href="https://hexagonmath.org/2612.09123">Removable circuits in cycle permutation graphs and minimal contra pairs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/8feaca79bf7176d5778aafd2bef260143c1bd5c4/Palomar/GP47" aria-label="Lean formalization of Graph Puzzles IV.7">Lean formalization</a>.</span></li>
-  <li id="gp-iv-8" data-date="2026-12-28T17:23:42"><span class="gp">IV.8</span><a href="https://hexagonmath.org/2612.10532">Pfaffian orientations of cycle permutation graphs</a> <span class="badge">preview</span>,
+  <li id="gp-iv-8" data-lane="permutation" data-date="2026-12-28T17:23:42"><span class="gp">IV.8</span><a href="https://hexagonmath.org/2612.10532">Pfaffian orientations of cycle permutation graphs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/e549a7b37fe35eb3469b1a8157c31a853a30a23d/GraphPuzzles/PfaffianPermutation" aria-label="Lean formalization of Graph Puzzles IV.8">Lean formalization</a> · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/e549a7b37fe35eb3469b1a8157c31a853a30a23d/papers/gp48" aria-label="Verification programs for Graph Puzzles IV.8">Verification programs</a>.</span></li>
-  <li id="gp-iv-9" data-date="2026-12-28T23:38:45"><span class="gp">IV.9</span><a href="https://hexagonmath.org/2612.10671">Frank number and bipartizing matchings of cycle permutation graphs</a> <span class="badge">preview</span>,
+  <li id="gp-iv-9" data-lane="permutation" data-date="2026-12-28T23:38:45"><span class="gp">IV.9</span><a href="https://hexagonmath.org/2612.10671">Frank number and bipartizing matchings of cycle permutation graphs</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/4ff42860a5a46e41ffc0c727bb80155255c49303/Palomar/GP49" aria-label="Lean formalization of Graph Puzzles IV.9">Lean formalization</a>.</span></li>
   <li id="gp-iv-10" data-date="2026-12-28T23:54:28"><span class="gp">IV.10</span><a href="https://hexagonmath.org/2612.10681">Frank number of non-strong snarks</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/113d9006d9030f700da9231e08125ad8e484845d/GraphPuzzles/FrankNonStrong" aria-label="Lean formalization of Graph Puzzles IV.10">Lean formalization</a> · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/113d9006d9030f700da9231e08125ad8e484845d/papers/gp410" aria-label="Verification programs for Graph Puzzles IV.10">Verification programs</a>.</span></li>
@@ -174,9 +185,9 @@
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/17ffe63e876c513b1ba1597749b95958ace5b008/Palomar/GP56" aria-label="Lean formalization of Graph Puzzles V.6">Lean formalization</a>.</span></li>
   <li id="gp-v-7" data-date="2026-12-28T19:53:10"><span class="gp">V.7</span><a href="https://hexagonmath.org/2612.10593">Signed cubic graphs with flow number 6 and circular flow number close to 4</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/d3c2b8b9ebcf7068d8a58c7542d7a1efde4ef233/GraphPuzzles/SignedFlowSix" aria-label="Lean formalization of Graph Puzzles V.7">Lean formalization</a>.</span></li>
-  <li id="gp-v-8" data-date="2026-12-29T05:38:41"><span class="gp">V.8</span><a href="https://hexagonmath.org/2612.10946">Nowhere-zero 5-flows on signed permutation snarks</a> <span class="badge">preview</span>,
+  <li id="gp-v-8" data-lane="permutation" data-date="2026-12-29T05:38:41"><span class="gp">V.8</span><a href="https://hexagonmath.org/2612.10946">Nowhere-zero 5-flows on signed permutation snarks</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/467e15a018e82384c474568ff4edb268c67ec505/GraphPuzzles/SignedPermutationSnarks" aria-label="Lean formalization of Graph Puzzles V.8">Lean formalization</a>.</span></li>
-  <li id="gp-v-9" data-date="2026-12-29T22:43:50"><span class="gp">V.9</span><a href="https://hexagonmath.org/2612.11619">Circular flow numbers of permutation snarks</a> <span class="badge">preview</span>,
+  <li id="gp-v-9" data-lane="permutation" data-date="2026-12-29T22:43:50"><span class="gp">V.9</span><a href="https://hexagonmath.org/2612.11619">Circular flow numbers of permutation snarks</a> <span class="badge">preview</span>,
     <span class="venue">Hexagon, 2026 · <a href="https://github.com/gexahedron/graph-puzzles-lean/tree/8b8802d318b87b08512380cb22c3a20592ab3a52/papers/gp59/nine_halves" aria-label="Verification programs for Graph Puzzles V.9, version 2, 9/2 bound">Verification programs (9/2 bound)</a>.</span></li>
 </ul>
 
@@ -204,6 +215,7 @@
 <ul id="gp-date" hidden></ul>
 
 <div id="gp-table" class="gp-table" role="region" aria-label="Graph Puzzles papers as a table, one column per series" tabindex="0" hidden></div>
+</div>
 
 <script>
 (function () {
@@ -211,7 +223,8 @@
       byDate = document.getElementById('gp-date'),
       tableView = document.getElementById('gp-table'),
       toggle = document.querySelector('.view-toggle'),
-      buttons = toggle.querySelectorAll('button');
+      buttons = toggle.querySelectorAll('button'),
+      lane = document.getElementById('gp-lane');
   [].slice.call(series.querySelectorAll('li[data-date]'))
     .sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); })
     .forEach(function (li) {
@@ -243,6 +256,7 @@
       var cell = row.insertCell();
       (l[n] || []).forEach(function (li) {
         var paper = l[n].length === 1 ? cell : cell.appendChild(document.createElement('div'));
+        if (li.dataset.lane) paper.dataset.lane = li.dataset.lane;
         [].forEach.call(li.children, function (el) { paper.appendChild(el.cloneNode(true)); });
       });
     });
@@ -271,7 +285,14 @@
     var saved; try { saved = localStorage.getItem('gpView'); } catch (e) {}
     show(saved === 'series' || saved === 'table' ? saved : 'date');
   }
-  toggle.hidden = false;
+  function showLane() { document.getElementById('gp-papers').classList.toggle('show-lane', lane.checked); }
+  lane.addEventListener('change', function () {
+    showLane();
+    try { localStorage.setItem('gpLane', lane.checked ? '1' : '0'); } catch (e) {}
+  });
+  try { lane.checked = localStorage.getItem('gpLane') === '1'; } catch (e) {}
+  showLane();
+  toggle.parentNode.hidden = false;
   window.addEventListener('hashchange', restoreView);
   restoreView();
 })();
