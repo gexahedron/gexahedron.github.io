@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
 <style>
-  :root { --fg: #212121; --muted: #5f6368; --link: #1a5fb4; --bg: #fff; --rule: #ccc; --lane: #fdf0c8; --lane-edge: #c98a00; }
+  :root { --fg: #212121; --muted: #5f6368; --link: #1a5fb4; --bg: #fff; --rule: #ccc; --lane: #fdf0c8; --lane-check: #c98a00; }
   @media (prefers-color-scheme: dark) {
-    :root { --fg: #e8e8e8; --muted: #a0a0a0; --link: #8ab4f8; --bg: #1b1b1b; --rule: #555; --lane: #40351a; --lane-edge: #e0a92e; }
+    :root { --fg: #e8e8e8; --muted: #a0a0a0; --link: #8ab4f8; --bg: #1b1b1b; --rule: #555; --lane: #40351a; --lane-check: #e0a92e; }
   }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 17px/1.6 Georgia, "Times New Roman", serif; }
@@ -47,10 +47,9 @@
   .view-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   .gp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
   .lane-toggle { font-size: .85em; color: var(--muted); cursor: pointer; }
-  .lane-toggle input { margin: 0 6px 0 0; vertical-align: -.1em; accent-color: var(--lane-edge); }
-  .show-lane li[data-lane] { background: var(--lane); box-shadow: 0 0 0 4px var(--lane), -4px 0 0 4px var(--lane-edge); border-radius: 1px; }
-  .show-lane li[data-lane]::marker { color: transparent; }
-  .show-lane td[data-lane], .show-lane td > [data-lane] { background: var(--lane); box-shadow: inset 4px 0 0 var(--lane-edge); }
+  .lane-toggle input { margin: 0 6px 0 0; vertical-align: -.1em; accent-color: var(--lane-check); }
+  .show-lane li[data-lane] { background: var(--lane); box-shadow: 0 0 0 4px var(--lane); border-radius: 1px; }
+  .show-lane td[data-lane], .show-lane td > [data-lane] { background: var(--lane); }
   .gp-table { overflow-x: auto; width: min(1180px, 100vw - 48px); margin: .4em 0 0 50%; transform: translateX(-50%); }
   .gp-table table { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 900px; font-size: .82em; line-height: 1.4; }
   .gp-table th { font-weight: normal; font-size: 1.1em; text-align: left; border-bottom: 1px solid var(--fg); padding: 4px 10px; }
